@@ -1,0 +1,80 @@
+{
+	"info": {
+		"name": "Users API (Laravel Herd)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Obtener 10 Primeros Usuarios",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "http://usuario-tokenizado.test/api/users",
+					"protocol": "http",
+					"host": ["usuario-tokenizado", "test"],
+					"path": ["api", "users"]
+				}
+			}
+		},
+		{
+			"name": "2. Crear Usuario",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Accept", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}"
+				},
+				"url": {
+					"raw": "http://usuario-tokenizado.test/api/users/create",
+					"protocol": "http",
+					"host": ["usuario-tokenizado", "test"],
+					"path": ["api", "users", "create"]
+				}
+			}
+		},
+		{
+			"name": "3. Iniciar Sesión (Login)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Accept", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}"
+				},
+				"url": {
+					"raw": "http://usuario-tokenizado.test/api/users/login",
+					"protocol": "http",
+					"host": ["usuario-tokenizado", "test"],
+					"path": ["api", "users", "login"]
+				}
+			}
+		},
+		{
+			"name": "4. Actualizar Nombre",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Accept", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"token\": \"AQUI_PEGA_EL_TOKEN\",\n    \"name\": \"Nuevo Nombre Modificado\"\n}"
+				},
+				"url": {
+					"raw": "http://usuario-tokenizado.test/api/users/update-name",
+					"protocol": "http",
+					"host": ["usuario-tokenizado", "test"],
+					"path": ["api", "users", "update-name"]
+				}
+			}
+		}
+	]
+}
